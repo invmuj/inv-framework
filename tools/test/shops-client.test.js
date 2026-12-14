@@ -1,0 +1,14 @@
+require("./setup");
+const assert = require("node:assert");
+const path = require("node:path");
+const handlers = new Map(), toServer = [], hud = [];
+globalThis.Hud = { showMessage: (t) => hud.push(t) };
+globalThis.Events = { on: (n, f) => handlers.set(n, f), emitServer: (n, d) => toServer.push([n, d]) };
+require(path.join(__dirname, "..", "..", "resources", "inv-shops", "client", "main.js"));
+assert.equal(handlers.get("shopOpen")({ shopName: "Gunshop" }), undefined, "nothing barred yet");
+handlers.get("inv-shops:access")({ barred: { Gunshop: "No permit, no sale." } });
+assert.equal(handlers.get("shopOpen")({ shopName: "Gunshop" }), false, "barred shop: native menu vetoed");
+assert.equal(hud.at(-1), "No permit, no sale.");
+assert.deepEqual(toServer.at(-1), ["inv-shops:refused", { shop: "Gunshop" }]);
+assert.equal(handlers.get("shopOpen")({ shopName: "Deli bar" }), undefined, "other shops open");
+console.log("CLIENT PASS");

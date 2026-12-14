@@ -1,0 +1,19 @@
+{
+  "name": "inv-inventory",
+  "version": "0.1.0",
+  "author": "INV",
+  "description": "INV inventory: pockets, stashes, ground drops, usable items, give to nearby players",
+  "mafiahub": {
+    "serverScripts": ["server/main.js"],
+    "clientScripts": ["client/main.js"],
+    "files": ["ui/**"],
+    "exports": ["inventory"],
+    "resourceDependencies": [
+      { "name": "inv-data", "version": ">=0.1.0" },
+      { "name": "inv-core", "version": ">=0.1.0" },
+      { "name": "inv-world", "version": ">=0.1.0" }
+    ],
+    "priority": 20,
+    "errorBehavior": "stop"
+  }
+}

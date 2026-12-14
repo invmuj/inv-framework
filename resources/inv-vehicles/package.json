@@ -1,0 +1,28 @@
+{
+  "name": "inv-vehicles",
+  "version": "0.1.0",
+  "author": "INV",
+  "description": "INV vehicles: engine with the driver, fuel (pumps through the third eye, gas cans, prices from inv.config.json), odometer. Ownership, garages, plates and trunks come later",
+  "mafiahub": {
+    "serverScripts": [
+      "server/main.js"
+    ],
+    "exports": [
+      "vehicles"
+    ],
+    "resourceDependencies": [
+      {
+        "name": "inv-core",
+        "version": ">=0.1.0"
+      },
+      {
+        "name": "inv-inventory",
+        "version": ">=0.1.0",
+        "optional": true
+      }
+    ],
+    "priority": 22,
+    "errorBehavior": "stop",
+    "files": []
+  }
+}

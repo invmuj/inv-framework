@@ -1,0 +1,377 @@
+{
+ "note": "index = stock car catalog index for Vehicle.spawn (62 stock cars). 'jeep' is inferred; verify in game.",
+ "vehicles": [
+  {
+   "index": 0,
+   "name": "ascot_baileys200_pha",
+   "label": "Ascot Baileys200",
+   "category": "1950s cars"
+  },
+  {
+   "index": 1,
+   "name": "berkley_kingfisher_pha",
+   "label": "Berkley Kingfisher",
+   "category": "1950s cars"
+  },
+  {
+   "index": 2,
+   "name": "fuel_tank",
+   "label": "Fuel Tank",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 3,
+   "name": "gai_353_military_truck",
+   "label": "Gai 353 Military Truck",
+   "category": "Military"
+  },
+  {
+   "index": 4,
+   "name": "hank_b",
+   "label": "Hank B",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 5,
+   "name": "hank_fueltank",
+   "label": "Hank Fueltank",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 6,
+   "name": "hot_rod_1",
+   "label": "Hot Rod 1",
+   "category": "Hot rods"
+  },
+  {
+   "index": 7,
+   "name": "hot_rod_2",
+   "label": "Hot Rod 2",
+   "category": "Hot rods"
+  },
+  {
+   "index": 8,
+   "name": "hot_rod_3",
+   "label": "Hot Rod 3",
+   "category": "Hot rods"
+  },
+  {
+   "index": 9,
+   "name": "houston_wasp_pha",
+   "label": "Houston Wasp",
+   "category": "1950s cars"
+  },
+  {
+   "index": 10,
+   "name": "isw_508",
+   "label": "Isw 508",
+   "category": "1940s cars"
+  },
+  {
+   "index": 11,
+   "name": "jeep",
+   "label": "Jeep",
+   "category": "Military"
+  },
+  {
+   "index": 12,
+   "name": "jeep_civil",
+   "label": "Jeep Civil",
+   "category": "1940s cars"
+  },
+  {
+   "index": 13,
+   "name": "jefferson_futura_pha",
+   "label": "Jefferson Futura",
+   "category": "1950s cars"
+  },
+  {
+   "index": 14,
+   "name": "jefferson_provincial",
+   "label": "Jefferson Provincial",
+   "category": "1940s cars"
+  },
+  {
+   "index": 15,
+   "name": "lassiter_69",
+   "label": "Lassiter 69",
+   "category": "1940s cars"
+  },
+  {
+   "index": 16,
+   "name": "lassiter_75_pha",
+   "label": "Lassiter 75",
+   "category": "1950s cars"
+  },
+  {
+   "index": 17,
+   "name": "milk_truck",
+   "label": "Milk Truck",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 18,
+   "name": "parry_bus",
+   "label": "Parry Bus",
+   "category": "Buses"
+  },
+  {
+   "index": 19,
+   "name": "parry_prison",
+   "label": "Parry Prison",
+   "category": "Buses"
+  },
+  {
+   "index": 20,
+   "name": "potomac_indian",
+   "label": "Potomac Indian",
+   "category": "1940s cars"
+  },
+  {
+   "index": 21,
+   "name": "quicksilver_windsor_pha",
+   "label": "Quicksilver Windsor",
+   "category": "1950s cars"
+  },
+  {
+   "index": 22,
+   "name": "quicksilver_windsor_taxi_pha",
+   "label": "Quicksilver Windsor Taxi",
+   "category": "Taxis"
+  },
+  {
+   "index": 23,
+   "name": "shubert_38",
+   "label": "Shubert 38",
+   "category": "1940s cars"
+  },
+  {
+   "index": 24,
+   "name": "shubert_38_destr",
+   "label": "Shubert 38 Destr",
+   "category": "Wrecks"
+  },
+  {
+   "index": 25,
+   "name": "shubert_armoured",
+   "label": "Shubert Armoured",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 26,
+   "name": "shubert_beverly",
+   "label": "Shubert Beverly",
+   "category": "1940s cars"
+  },
+  {
+   "index": 27,
+   "name": "shubert_frigate_pha",
+   "label": "Shubert Frigate",
+   "category": "1950s cars"
+  },
+  {
+   "index": 28,
+   "name": "shubert_hearse",
+   "label": "Shubert Hearse",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 29,
+   "name": "shubert_panel",
+   "label": "Shubert Panel",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 30,
+   "name": "shubert_panel_m14",
+   "label": "Shubert Panel M14",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 31,
+   "name": "shubert_taxi",
+   "label": "Shubert Taxi",
+   "category": "Taxis"
+  },
+  {
+   "index": 32,
+   "name": "shubert_truck_cc",
+   "label": "Shubert Truck Cc",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 33,
+   "name": "shubert_truck_ct",
+   "label": "Shubert Truck Ct",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 34,
+   "name": "shubert_truck_ct_cigar",
+   "label": "Shubert Truck Ct Cigar",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 35,
+   "name": "shubert_truck_qd",
+   "label": "Shubert Truck Qd",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 36,
+   "name": "shubert_truck_sg",
+   "label": "Shubert Truck Sg",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 37,
+   "name": "shubert_truck_sp",
+   "label": "Shubert Truck Sp",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 38,
+   "name": "sicily_military_truck",
+   "label": "Sicily Military Truck",
+   "category": "Military"
+  },
+  {
+   "index": 39,
+   "name": "smith_200_pha",
+   "label": "Smith 200",
+   "category": "1950s cars"
+  },
+  {
+   "index": 40,
+   "name": "smith_200_p_pha",
+   "label": "Smith 200 P",
+   "category": "Police"
+  },
+  {
+   "index": 41,
+   "name": "smith_coupe",
+   "label": "Smith Coupe",
+   "category": "1940s cars"
+  },
+  {
+   "index": 42,
+   "name": "smith_mainline_pha",
+   "label": "Smith Mainline",
+   "category": "1950s cars"
+  },
+  {
+   "index": 43,
+   "name": "smith_stingray_pha",
+   "label": "Smith Stingray",
+   "category": "1950s cars"
+  },
+  {
+   "index": 44,
+   "name": "smith_truck",
+   "label": "Smith Truck",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 45,
+   "name": "smith_v8",
+   "label": "Smith V8",
+   "category": "1940s cars"
+  },
+  {
+   "index": 46,
+   "name": "smith_wagon_pha",
+   "label": "Smith Wagon",
+   "category": "1950s cars"
+  },
+  {
+   "index": 47,
+   "name": "trailer_sg",
+   "label": "Trailer Sg",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 48,
+   "name": "ulver_newyorker",
+   "label": "Ulver Newyorker",
+   "category": "1940s cars"
+  },
+  {
+   "index": 49,
+   "name": "ulver_newyorker_p",
+   "label": "Ulver Newyorker P",
+   "category": "Police"
+  },
+  {
+   "index": 50,
+   "name": "shubert_34",
+   "label": "Shubert 34",
+   "category": "1940s cars"
+  },
+  {
+   "index": 51,
+   "name": "shubert_pickup",
+   "label": "Shubert Pickup",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 52,
+   "name": "walker_rocket",
+   "label": "Walker Rocket",
+   "category": "1940s cars"
+  },
+  {
+   "index": 53,
+   "name": "walter_coupe",
+   "label": "Walter Coupe",
+   "category": "1940s cars"
+  },
+  {
+   "index": 54,
+   "name": "chaffeque",
+   "label": "Chaffeque",
+   "category": "DLC extras"
+  },
+  {
+   "index": 55,
+   "name": "elysium",
+   "label": "Elysium",
+   "category": "DLC extras"
+  },
+  {
+   "index": 56,
+   "name": "roller",
+   "label": "Roller",
+   "category": "DLC extras"
+  },
+  {
+   "index": 57,
+   "name": "trautenberg_grande",
+   "label": "Trautenberg Grande",
+   "category": "DLC extras"
+  },
+  {
+   "index": 58,
+   "name": "delizia_grandeamerica",
+   "label": "Delizia Grandeamerica",
+   "category": "DLC extras"
+  },
+  {
+   "index": 59,
+   "name": "quicksilver_windsor_taxi_deka",
+   "label": "Quicksilver Windsor Taxi Deka",
+   "category": "Taxis"
+  },
+  {
+   "index": 60,
+   "name": "shubert_hearse_nobrakes",
+   "label": "Shubert Hearse Nobrakes",
+   "category": "Trucks, vans & work"
+  },
+  {
+   "index": 61,
+   "name": "waybar",
+   "label": "Waybar",
+   "category": "DLC extras"
+  }
+ ]
+}

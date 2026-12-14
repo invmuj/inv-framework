@@ -1,0 +1,11 @@
+{
+  "name": "inv-workspace",
+  "private": true,
+  "description": "Node packages for INV server resources. M2O resolves require() from the server folder upward, so packages installed here are found.",
+  "dependencies": {
+    "mysql2": "^3.11.0"
+  },
+  "scripts": {
+    "test": "node tools/test/run-all.js"
+  }
+}

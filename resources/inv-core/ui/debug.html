@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>INV boxes</title>
+  <style>html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; } canvas { display: block; }</style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script>
+    const canvas = document.getElementById("c");
+    const ctx = canvas.getContext("2d");
+    function fit() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener("resize", fit);
+    fit();
+    window.addEventListener("inv-core:debug", (event) => {
+      const d = event.detail || {};
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.lineWidth = 2;
+      for (const [x1, y1, x2, y2, color] of d.lines || []) {
+        ctx.strokeStyle = color;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      ctx.font = "14px 'Courier New', monospace";
+      ctx.textAlign = "center";
+      for (const [x, y, text, color] of d.labels || []) {
+        ctx.fillStyle = "rgba(0,0,0,0.65)";
+        const w = ctx.measureText(text).width + 10;
+        ctx.fillRect(x - w / 2, y - 16, w, 20);
+        ctx.fillStyle = color;
+        ctx.fillText(text, x, y - 1);
+      }
+    });
+    if (typeof callEvent === "function") callEvent("debug:ready", "{}");
+  </script>
+</body>
+</html>

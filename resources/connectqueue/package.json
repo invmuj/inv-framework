@@ -1,0 +1,12 @@
+{
+  "name": "connectqueue",
+  "version": "1.0.0",
+  "author": "server team",
+  "description": "Join queue with priority and reconnect grace, keyed on the proven accountId. Standalone, not part of INV.",
+  "mafiahub": {
+    "serverScripts": ["server/main.js"],
+    "exports": ["queue"],
+    "priority": 2,
+    "errorBehavior": "stop"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "inv-menu",
+  "version": "0.1.0",
+  "author": "INV",
+  "description": "INV menus: 1951 Empire Bay style, esx_menu_default contract, server-owned menu state",
+  "mafiahub": {
+    "serverScripts": ["server/main.js"],
+    "clientScripts": ["client/main.js"],
+    "files": ["ui/**"],
+    "exports": ["menu"],
+    "resourceDependencies": [{ "name": "inv-core", "version": ">=0.1.0" }],
+    "priority": 18,
+    "errorBehavior": "stop"
+  }
+}

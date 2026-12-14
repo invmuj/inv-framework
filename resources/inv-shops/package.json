@@ -1,0 +1,26 @@
+{
+  "name": "inv-shops",
+  "version": "0.1.0",
+  "author": "INV",
+  "description": "INV shops: Mafia II's own shop menus paid from INV cash, prices from data/shops.json, rules such as a pistol permit for the legal gun shop",
+  "mafiahub": {
+    "serverScripts": [
+      "server/main.js"
+    ],
+    "exports": [
+      "shops"
+    ],
+    "resourceDependencies": [
+      {
+        "name": "inv-core",
+        "version": ">=0.1.0"
+      }
+    ],
+    "priority": 24,
+    "errorBehavior": "stop",
+    "files": [],
+    "clientScripts": [
+      "client/main.js"
+    ]
+  }
+}

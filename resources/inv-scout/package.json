@@ -1,0 +1,15 @@
+{
+  "name": "inv-scout",
+  "version": "0.1.0",
+  "author": "INV",
+  "description": "Staff tool: visit and check candidate locations (family HQs, fronts, neutral ground)",
+  "mafiahub": {
+    "serverScripts": ["server/main.js"],
+    "resourceDependencies": [
+      { "name": "inv-data", "version": ">=0.1.0" },
+      { "name": "inv-core", "version": ">=0.1.0" }
+    ],
+    "priority": 30,
+    "errorBehavior": "stop"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "note": "Mafia II's native shops. prices: per shop name (as the server log prints it), per item slot (0-based): price / ammoPrice in dollars, enabled, visible. rules: who may use a shop; license is a type from inv-core (firearms, hunting, driving). Harry's gunshop and Giuseppe's shop are the black market: no papers asked.",
+  "shops": {},
+  "rules": {
+    "Gunshop": {
+      "license": "firearms",
+      "message": "The clerk asks for your pistol permit. No permit, no sale."
+    }
+  }
+}

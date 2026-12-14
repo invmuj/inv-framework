@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>INV Menu</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html, body { background: transparent; margin: 0; width: 100%; height: 100%; overflow: hidden; }
+    /* Text box (esx_menu_dialog), in the menu's colours */
+    #m2-dialog { position: absolute; left: 50%; top: 38%; width: 380px; margin-left: -190px; display: none; z-index: 20;
+      background: linear-gradient(180deg, #1c160f 0%, #110d09 100%); border: 1px solid rgba(201, 164, 92, 0.6);
+      box-shadow: inset 0 0 0 3px #15110c, inset 0 0 0 4px rgba(201, 164, 92, 0.2), 0 14px 30px rgba(0, 0, 0, 0.6); padding: 16px 18px 14px; }
+    #m2-dialog .t { font-family: "Limelight", "Bodoni MT", Georgia, serif; color: #c9a45c; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+    #m2-dialog .l { font-family: "Special Elite", "Courier New", monospace; color: rgba(239, 227, 200, 0.75); font-size: 13px; margin-bottom: 10px; }
+    #m2-dialog input { width: 100%; box-sizing: border-box; background: #efe3c8; color: #1a160f; border: 0; outline: 2px solid #c9a45c; padding: 8px 10px;
+      font-family: "Special Elite", "Courier New", monospace; font-size: 16px; }
+    #m2-dialog .e { font-family: "Special Elite", "Courier New", monospace; color: #d0564a; font-size: 12px; min-height: 16px; margin-top: 6px; }
+    #m2-dialog .h { font-family: "Special Elite", "Courier New", monospace; color: rgba(239, 227, 200, 0.45); font-size: 11px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div id="menu-root"></div>
+  <div id="m2-dialog"><div class="t"></div><div class="l"></div><input type="text" autocomplete="off"><div class="e"></div><div class="h">Enter to confirm, Esc to go back</div></div>
+  <script src="menu.js"></script>
+  <script>
+    // M2O bridge: the page talks to the client script through callEvent / CustomEvents.
+    // Sounds are off unless the server turns them on (menu.setConfig(player, { sounds: true })).
+    M2Menu.config.sounds = false;
+
+    M2Menu.setTransport((event, payload) => {
+      if (typeof callEvent === "function") callEvent(event, JSON.stringify(payload));
+    });
+
+    const dialog = document.getElementById("m2-dialog");
+    const input = dialog.querySelector("input");
+    let current = null;
+    function openDialog(d) {
+      current = { namespace: d.namespace, name: d.name, numeric: !!d.data.numeric };
+      dialog.querySelector(".t").textContent = d.data.title || "";
+      dialog.querySelector(".l").textContent = d.data.label || "";
+      dialog.querySelector(".e").textContent = "";
+      input.value = d.data.value || "";
+      input.placeholder = d.data.placeholder || "";
+      input.maxLength = d.data.maxLength || 64;
+      input.inputMode = current.numeric ? "decimal" : "text";
+      dialog.style.display = "block";
+      setTimeout(() => { input.focus(); input.select(); }, 30);
+    }
+    function closeDialog(namespace, name) {
+      if (!current || (namespace && (current.namespace !== namespace || current.name !== name))) return;
+      current = null;
+      dialog.style.display = "none";
+      input.blur();
+    }
+    input.addEventListener("keydown", (ev) => {
+      if (!current) return;
+      ev.stopPropagation();
+      if (ev.key === "Enter") { ev.preventDefault(); callEvent("dialog_submit", JSON.stringify({ namespace: current.namespace, name: current.name, value: input.value })); }
+      if (ev.key === "Escape") { ev.preventDefault(); callEvent("dialog_cancel", JSON.stringify({ namespace: current.namespace, name: current.name })); }
+    });
+
+    window.addEventListener("inv-menu:message", (event) => {
+      const d = event.detail || {};
+      switch (d.action) {
+        case "openDialog": return openDialog(d);
+        case "dialogError": if (current && current.namespace === d.namespace && current.name === d.name) dialog.querySelector(".e").textContent = d.text; return;
+        case "openMenu": return M2Menu.open(d.namespace, d.name, d.data);
+        case "closeMenu": closeDialog(d.namespace, d.name); return M2Menu.close(d.namespace, d.name);
+        case "closeAll": closeDialog(); return M2Menu.closeAll();
+        case "controlPressed": return M2Menu.control(d.control);
+        case "setConfig": return Object.assign(M2Menu.config, d.config);
+      }
+    });
+
+    if (typeof callEvent === "function") callEvent("ui:ready", null);
+  </script>
+</body>
+</html>

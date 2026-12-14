@@ -1,0 +1,19 @@
+{
+  "name": "inv-ambience",
+  "version": "0.1.0",
+  "author": "INV",
+  "description": "INV ambience: NPC scenes and parked cars placed through an in-game editor, spawned near players",
+  "mafiahub": {
+    "serverScripts": ["server/main.js"],
+    "exports": ["ambience"],
+    "resourceDependencies": [
+      { "name": "inv-data", "version": ">=0.1.0" },
+      { "name": "inv-core", "version": ">=0.1.0" },
+      { "name": "inv-menu", "version": ">=0.1.0" },
+      { "name": "inv-player", "version": ">=0.1.0" }
+    ],
+    "priority": 40,
+    "errorBehavior": "stop",
+    "files": []
+  }
+}

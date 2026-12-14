@@ -1,0 +1,242 @@
+{
+  "note": "Organizations. Ladders: the rank order per type; level 1 is the lowest. max: how many may hold the rank. npcOnly: ranks kept by NPCs (ADR 0011 for the canon families). permissions: action -> ranks that may do it (research permissions table), plus rackets.lean (frighten a business) and rackets.collect (pick up the envelope). law ranks list their permissions themselves. treasury: account of the money owner org:<id>. friendlyFire false: members share a game Team and can't hurt each other.",
+  "ladders": {
+    "family": [
+      {
+        "id": "associate",
+        "label": "Associate",
+        "level": 1
+      },
+      {
+        "id": "soldier",
+        "label": "Soldier",
+        "level": 2
+      },
+      {
+        "id": "capo",
+        "label": "Caporegime",
+        "level": 3,
+        "max": 3
+      },
+      {
+        "id": "consigliere",
+        "label": "Consigliere",
+        "level": 4,
+        "max": 1
+      },
+      {
+        "id": "underboss",
+        "label": "Underboss",
+        "level": 5,
+        "max": 1
+      },
+      {
+        "id": "boss",
+        "label": "Boss",
+        "level": 6,
+        "max": 1
+      }
+    ],
+    "crew": [
+      {
+        "id": "associate",
+        "label": "Associate",
+        "level": 1
+      },
+      {
+        "id": "soldier",
+        "label": "Soldier",
+        "level": 2
+      },
+      {
+        "id": "capo",
+        "label": "Crew boss",
+        "level": 3,
+        "max": 1
+      }
+    ]
+  },
+  "permissions": {
+    "small_job": [
+      "associate",
+      "soldier",
+      "capo"
+    ],
+    "join_medium": [
+      "associate",
+      "soldier",
+      "capo"
+    ],
+    "lead_medium": [
+      "soldier",
+      "capo"
+    ],
+    "carry_envelope": [
+      "soldier",
+      "capo",
+      "consigliere",
+      "underboss"
+    ],
+    "recruit": [
+      "soldier",
+      "capo",
+      "consigliere",
+      "underboss",
+      "boss"
+    ],
+    "start_racket": [
+      "capo",
+      "underboss",
+      "boss"
+    ],
+    "buy_business": [
+      "capo",
+      "underboss",
+      "boss"
+    ],
+    "set_pad_tier": [
+      "consigliere",
+      "boss"
+    ],
+    "approve_big": [
+      "underboss",
+      "boss"
+    ],
+    "promote": [
+      "underboss",
+      "boss"
+    ],
+    "declare_war": [
+      "boss"
+    ],
+    "commission_vote": [
+      "boss"
+    ],
+    "see_treasury": [
+      "capo",
+      "consigliere",
+      "underboss",
+      "boss"
+    ],
+    "rackets.lean": [
+      "associate",
+      "soldier",
+      "capo"
+    ],
+    "rackets.collect": [
+      "soldier",
+      "capo",
+      "underboss"
+    ]
+  },
+  "crews": {
+    "treasury": "dirty",
+    "friendlyFire": false,
+    "maxCrews": 20
+  },
+  "organizations": {
+    "vinci": {
+      "label": "Vinci family",
+      "type": "family",
+      "treasury": "dirty",
+      "friendlyFire": false,
+      "npcOnly": [
+        "consigliere",
+        "underboss",
+        "boss"
+      ],
+      "npcLeaders": {
+        "boss": "Frank Vinci",
+        "consigliere": "Leo Galante"
+      }
+    },
+    "falcone": {
+      "label": "Falcone family",
+      "type": "family",
+      "treasury": "dirty",
+      "friendlyFire": false,
+      "npcOnly": [
+        "consigliere",
+        "underboss",
+        "boss"
+      ],
+      "npcLeaders": {
+        "boss": "Carlo Falcone"
+      }
+    },
+    "clemente": {
+      "label": "Clemente family",
+      "type": "family",
+      "treasury": "dirty",
+      "friendlyFire": false,
+      "npcOnly": [
+        "consigliere",
+        "underboss",
+        "boss"
+      ],
+      "npcLeaders": {
+        "boss": "Alberto Clemente"
+      }
+    },
+    "ebpd": {
+      "label": "Empire Bay Police Department",
+      "type": "law",
+      "treasury": "bank",
+      "friendlyFire": false,
+      "ranks": [
+        {
+          "id": "patrolman",
+          "label": "Patrolman",
+          "level": 1,
+          "permissions": [
+            "law.cite",
+            "law.arrest"
+          ]
+        },
+        {
+          "id": "sergeant",
+          "label": "Sergeant",
+          "level": 2,
+          "permissions": [
+            "law.cite",
+            "law.arrest",
+            "law.dispatch",
+            "recruit"
+          ]
+        },
+        {
+          "id": "detective",
+          "label": "Detective",
+          "level": 3,
+          "permissions": [
+            "law.cite",
+            "law.arrest",
+            "law.investigate"
+          ]
+        },
+        {
+          "id": "lieutenant",
+          "label": "Lieutenant",
+          "level": 4,
+          "permissions": [
+            "law.*",
+            "recruit",
+            "promote"
+          ]
+        },
+        {
+          "id": "captain",
+          "label": "Captain",
+          "level": 5,
+          "max": 1,
+          "permissions": [
+            "law.*",
+            "recruit",
+            "promote",
+            "see_treasury"
+          ]
+        }
+      ]
+    }
+  }
+}

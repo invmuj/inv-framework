@@ -1,0 +1,22 @@
+{
+  "name": "inv-world",
+  "version": "0.1.0",
+  "author": "INV",
+  "description": "INV world: Empire Bay 1951 weather and clock, blackout, places helper",
+  "mafiahub": {
+    "serverScripts": [
+      "server/main.js"
+    ],
+    "exports": [
+      "world"
+    ],
+    "resourceDependencies": [
+      {
+        "name": "inv-core",
+        "version": ">=0.1.0"
+      }
+    ],
+    "priority": 15,
+    "errorBehavior": "stop"
+  }
+}

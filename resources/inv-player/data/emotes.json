@@ -1,0 +1,423 @@
+{
+  "note": "Hand-picked emotes, like esx_animations' list but 1951. Types: once (plays and lets go), loop (holds until stopped), scene (start, hold, finish on stop), walk (a walk style until stopped). set: true plays a clip from the ped's animation set (CC_TAUNT01-A). props: weapons.tbl prop ids (47 newspaper, 49 coffee, 50 beer, 60 cigarette, 65 burger). seconds: how long a once-emote or a scene's start/finish lasts. 31 is the window squeegee (\"Sterka na okna\"), inferred from the M2O prop table order: check it with /handprop 31.",
+  "categories": [
+    {
+      "id": "greetings",
+      "label": "Greetings & gestures",
+      "emotes": [
+        {
+          "id": "nod",
+          "label": "Nod hello",
+          "type": "once",
+          "clip": "sc_gestA_M_greet_nod",
+          "seconds": 3
+        },
+        {
+          "id": "wave",
+          "label": "Wave",
+          "type": "once",
+          "clip": "sc_gestA_M_hand_wave",
+          "seconds": 3
+        },
+        {
+          "id": "greet",
+          "label": "Open-handed greeting",
+          "type": "once",
+          "clip": "sc_gestA_M_greet_open_hand",
+          "seconds": 3
+        },
+        {
+          "id": "salute",
+          "label": "Two-finger salute",
+          "type": "once",
+          "clip": "sc_gestA_M_greet_fingers",
+          "seconds": 3
+        },
+        {
+          "id": "explain",
+          "label": "Explain something",
+          "type": "once",
+          "clip": "sc_gestA_M_explanate",
+          "seconds": 4
+        },
+        {
+          "id": "everything",
+          "label": "\"That's everything\"",
+          "type": "once",
+          "clip": "sc_gestA_M_everything",
+          "seconds": 3
+        },
+        {
+          "id": "maybe",
+          "label": "\"Maybe...\"",
+          "type": "once",
+          "clip": "sc_gestA_M_maybe",
+          "seconds": 3
+        },
+        {
+          "id": "however",
+          "label": "\"However...\"",
+          "type": "once",
+          "clip": "sc_gestA_M_however",
+          "seconds": 3
+        },
+        {
+          "id": "hips",
+          "label": "Hands on hips",
+          "type": "once",
+          "clip": "sc_gestA_M_hips",
+          "seconds": 4
+        },
+        {
+          "id": "think",
+          "label": "Think it over (woman)",
+          "type": "once",
+          "clip": "sc_gestA_W_think",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "smoking_reading",
+      "label": "Smoking & reading",
+      "emotes": [
+        {
+          "id": "smoke",
+          "label": "Smoke a cigarette",
+          "type": "scene",
+          "in": "sc_man_smoke_in",
+          "loop": "sc_man_smoke_stat_a",
+          "out": "sc_man_smoke_out",
+          "props": {
+            "right": 60
+          },
+          "seconds": 2
+        },
+        {
+          "id": "smokewall",
+          "label": "Smoke against a wall",
+          "type": "loop",
+          "clip": "sc_city_man_wall_smoke_stat",
+          "props": {
+            "right": 60
+          }
+        },
+        {
+          "id": "paper",
+          "label": "Read the paper",
+          "type": "scene",
+          "in": "sc_newspaper_in",
+          "loop": "sc_newspaper_stat_a",
+          "out": "sc_newspaper_out",
+          "props": {
+            "right": 47
+          },
+          "seconds": 2
+        },
+        {
+          "id": "paperwall",
+          "label": "Read the paper against a wall",
+          "type": "loop",
+          "clip": "sc_man_wall_newspaper",
+          "props": {
+            "right": 47
+          }
+        }
+      ]
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting & loitering",
+      "emotes": [
+        {
+          "id": "railing",
+          "label": "Lean on a railing",
+          "type": "scene",
+          "in": "sc_lean_railing_front_in",
+          "loop": "sc_lean_railing_front_stat",
+          "out": "sc_lean_railing_front_out",
+          "seconds": 2,
+          "where": "at a railing"
+        },
+        {
+          "id": "lookaround",
+          "label": "Look around",
+          "type": "once",
+          "clip": "sc_gangsta_a_lookaround",
+          "seconds": 5
+        },
+        {
+          "id": "shoe",
+          "label": "Wipe your shoe",
+          "type": "once",
+          "clip": "sc_clean_shoe_M",
+          "seconds": 5
+        },
+        {
+          "id": "fidget1",
+          "label": "Shift your weight",
+          "type": "once",
+          "clip": "IDLE_DIFF_1-P",
+          "set": true,
+          "seconds": 4
+        },
+        {
+          "id": "fidget2",
+          "label": "Stretch your neck",
+          "type": "once",
+          "clip": "IDLE_DIFF_2-P",
+          "set": true,
+          "seconds": 4
+        },
+        {
+          "id": "fidget3",
+          "label": "Fix your jacket",
+          "type": "once",
+          "clip": "IDLE_DIFF_3-P",
+          "set": true,
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "sitting",
+      "label": "Sitting",
+      "emotes": [
+        {
+          "id": "benchsmoke",
+          "label": "Smoke on a bench",
+          "type": "scene",
+          "in": "sc_sit_bench4_smoke_in",
+          "loop": "sc_sit_bench4_smoke_stat",
+          "out": "sc_sit_bench4_smoke_out",
+          "props": {
+            "right": 60
+          },
+          "seconds": 2,
+          "where": "on a bench"
+        },
+        {
+          "id": "benchpaper",
+          "label": "Read on a bench",
+          "type": "scene",
+          "in": "sc_sit_bench2_news_in",
+          "loop": "sc_sit_bench2_news_a",
+          "out": "sc_sit_bench2_news_out",
+          "props": {
+            "right": 47
+          },
+          "seconds": 2,
+          "where": "on a bench"
+        },
+        {
+          "id": "watch",
+          "label": "Check your watch on a bench",
+          "type": "once",
+          "clip": "sc_sit_bench3_watch",
+          "seconds": 4,
+          "where": "on a bench"
+        },
+        {
+          "id": "desksmoke",
+          "label": "Smoke at a desk",
+          "type": "scene",
+          "in": "sc_chair_desk_smoking_in",
+          "loop": "sc_chair_desk_smoking_stat",
+          "out": "sc_chair_desk_smoking_out",
+          "props": {
+            "right": 60
+          },
+          "seconds": 2,
+          "where": "on a chair at a desk"
+        },
+        {
+          "id": "deskcoffee",
+          "label": "Coffee at a desk",
+          "type": "once",
+          "clip": "sc_chair_desk_B_drink_cofee",
+          "props": {
+            "right": 49
+          },
+          "seconds": 5,
+          "where": "on a chair at a desk"
+        },
+        {
+          "id": "deskbottle",
+          "label": "Drink from a bottle at a desk",
+          "type": "once",
+          "clip": "sc_chair_desk_drink_bottle",
+          "props": {
+            "right": 50
+          },
+          "seconds": 5,
+          "where": "on a chair at a desk"
+        },
+        {
+          "id": "deskthink",
+          "label": "Think at a desk",
+          "type": "loop",
+          "clip": "sc_chair_desk_B_think",
+          "where": "on a chair at a desk"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "label": "Work",
+      "emotes": [
+        {
+          "id": "window",
+          "label": "Wash windows",
+          "type": "scene",
+          "in": "sc_wcleaner_in",
+          "loop": "sc_wcleaner_loop",
+          "out": "sc_wcleaner_out",
+          "seconds": 2,
+          "where": "at a window",
+          "props": {
+            "right": 31
+          }
+        },
+        {
+          "id": "notes",
+          "label": "Write notes",
+          "type": "loop",
+          "clip": "sc_writing_notes_thinking"
+        },
+        {
+          "id": "engine",
+          "label": "Look under the hood",
+          "type": "loop",
+          "clip": "sc_service_motor_look",
+          "where": "at an open hood"
+        },
+        {
+          "id": "phone",
+          "label": "Make a call",
+          "type": "scene",
+          "in": "sc_phone_PLAYER_in",
+          "loop": "sc_phone_stat_a",
+          "out": "sc_phone_PLAYER_out",
+          "seconds": 2,
+          "where": "at a phone booth"
+        }
+      ]
+    },
+    {
+      "id": "tough",
+      "label": "Tough guy",
+      "emotes": [
+        {
+          "id": "taunt1",
+          "label": "Come on, then",
+          "type": "once",
+          "clip": "CC_TAUNT01-A",
+          "set": true,
+          "seconds": 3
+        },
+        {
+          "id": "taunt2",
+          "label": "Crack your knuckles",
+          "type": "once",
+          "clip": "CC_TAUNT02-A",
+          "set": true,
+          "seconds": 3
+        },
+        {
+          "id": "taunt3",
+          "label": "Square up",
+          "type": "once",
+          "clip": "CC_TAUNT03-A",
+          "set": true,
+          "seconds": 3
+        },
+        {
+          "id": "point",
+          "label": "Lay down the law",
+          "type": "once",
+          "clip": "sc_gangsta_a_gest_a",
+          "seconds": 4
+        },
+        {
+          "id": "warn",
+          "label": "A warning",
+          "type": "once",
+          "clip": "sc_gangsta_a_gest_b",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "attitudes",
+      "label": "Attitudes",
+      "emotes": [
+        {
+          "id": "handsup",
+          "label": "Hands up",
+          "type": "walk",
+          "style": "ManHandsUp"
+        },
+        {
+          "id": "pockets",
+          "label": "Hands in pockets",
+          "type": "walk",
+          "style": "ManHandsInPockets"
+        },
+        {
+          "id": "folded",
+          "label": "Arms folded",
+          "type": "walk",
+          "style": "ManHandsFolded"
+        },
+        {
+          "id": "drunk",
+          "label": "Drunk",
+          "type": "walk",
+          "style": "Drunk"
+        },
+        {
+          "id": "tired",
+          "label": "Slow and tired",
+          "type": "walk",
+          "style": "ManSlowWalk"
+        },
+        {
+          "id": "hurry",
+          "label": "In a hurry",
+          "type": "walk",
+          "style": "ManQuickWalk"
+        },
+        {
+          "id": "gangster",
+          "label": "Gangster swagger",
+          "type": "walk",
+          "style": "SlowWalkGangster"
+        },
+        {
+          "id": "cigwalk",
+          "label": "Walk with a cigarette",
+          "type": "walk",
+          "style": "RelaxGangsterCigarette",
+          "props": {
+            "right": 60
+          }
+        },
+        {
+          "id": "paperwalk",
+          "label": "Paper under the arm",
+          "type": "walk",
+          "style": "ManNewspaperSubaxillary",
+          "props": {
+            "right": 47
+          }
+        },
+        {
+          "id": "heels",
+          "label": "Walk in heels",
+          "type": "walk",
+          "style": "WomanHeel"
+        }
+      ]
+    }
+  ]
+}

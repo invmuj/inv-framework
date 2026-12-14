@@ -1,0 +1,28 @@
+{
+  "name": "inv-core",
+  "version": "0.1.0",
+  "author": "INV",
+  "description": "INV core: accounts, staff groups and permissions, commands, money ledger, logging, scheduler, third-eye targeting",
+  "mafiahub": {
+    "serverScripts": [
+      "server/main.js"
+    ],
+    "exports": [
+      "core"
+    ],
+    "resourceDependencies": [
+      {
+        "name": "inv-data",
+        "version": ">=0.1.0"
+      }
+    ],
+    "priority": 10,
+    "errorBehavior": "stop",
+    "clientScripts": [
+      "client/main.js"
+    ],
+    "files": [
+      "ui/**"
+    ]
+  }
+}

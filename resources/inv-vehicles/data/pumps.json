@@ -1,0 +1,5 @@
+{
+  "note": "Gas stations. Each pump is a spot for the third eye (hold Left Alt, look at the pump). x, y, z from /coords standing at the pump. blip: map icon for the station (library, id, color as in vendor/m2o-demo).",
+  "blip": { "library": 0, "id": 12, "color": 6 },
+  "stations": []
+}

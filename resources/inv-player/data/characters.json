@@ -1,0 +1,2129 @@
+{
+ "note": "index = flat character catalog index for Npc.create; derived from the M2O 1.8.2 build's catalog string order. Verify in game with the live preview.",
+ "characters": [
+  {
+   "folder": "player",
+   "sds": "vitarmy",
+   "model": "vitarmy",
+   "index": 0,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitksl",
+   "model": "vitksl",
+   "index": 1,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitksl2",
+   "model": "vitksl2",
+   "index": 2,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitod1",
+   "model": "vitod1",
+   "index": 3,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitod1neup",
+   "model": "vitod1neup",
+   "index": 4,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitod2",
+   "model": "vitod2",
+   "index": 5,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitol1",
+   "model": "vitol1",
+   "index": 6,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitol2",
+   "model": "vitol2",
+   "index": 7,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitoveral",
+   "model": "vitoveral",
+   "index": 8,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitpra",
+   "model": "vitpra",
+   "index": 9,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitspo",
+   "model": "vitspo",
+   "index": 10,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vittel",
+   "model": "vittel",
+   "index": 11,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitukl",
+   "model": "vitukl",
+   "index": 12,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitukl_kn",
+   "model": "vitukl_kn",
+   "index": 13,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitvez",
+   "model": "vitvez",
+   "index": 14,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitvop",
+   "model": "vitvop",
+   "index": 15,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitvov",
+   "model": "vitvov",
+   "index": 16,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitvov2i",
+   "model": "vitvov2i",
+   "index": 17,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitvov3",
+   "model": "vitvov3",
+   "index": 18,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "joed1",
+   "model": "joed1",
+   "index": 19,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "joed2",
+   "model": "joed2",
+   "index": 20,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "joeksl",
+   "model": "joeksl",
+   "index": 21,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "joel1",
+   "model": "joel1",
+   "index": 22,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "joel2",
+   "model": "joel2",
+   "index": 23,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "joepra",
+   "model": "joepra",
+   "index": 24,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "rtrd1",
+   "model": "rtrd1",
+   "index": 25,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "rtrd2",
+   "model": "rtrd2",
+   "index": 26,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "rtrksl",
+   "model": "rtrksl",
+   "index": 27,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "rtrl1",
+   "model": "rtrl1",
+   "index": 28,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "rtrl2",
+   "model": "rtrl2",
+   "index": 29,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "rtrpra",
+   "model": "rtrpra",
+   "index": 30,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "rtrvez",
+   "model": "rtrvez",
+   "index": 31,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitnaho",
+   "model": "vitnaho",
+   "index": 32,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vittel_kab",
+   "model": "vittel_kab",
+   "index": 33,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitvezo",
+   "model": "vitvezo",
+   "index": 34,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "player",
+   "sds": "vitvezoc",
+   "model": "vitvezoc",
+   "index": 35,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "albert",
+   "model": "albert",
+   "index": 36,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "brianc",
+   "model": "brianc",
+   "index": 37,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "consig",
+   "model": "consig",
+   "index": 38,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "derek",
+   "model": "derek",
+   "index": 39,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "desmond",
+   "model": "desmond",
+   "index": 40,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joeoblf",
+   "model": "joeoblf",
+   "index": 41,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "eddies",
+   "model": "eddies",
+   "index": 42,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "franca",
+   "model": "franca",
+   "index": 43,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "frank",
+   "model": "frank",
+   "index": 44,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joebryl",
+   "model": "joebryl",
+   "index": 45,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joeciv",
+   "model": "joeciv",
+   "index": 46,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joeneup",
+   "model": "joeneup",
+   "index": 47,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joeobl",
+   "model": "joeobl",
+   "index": 48,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "leospo",
+   "model": "leospo",
+   "index": 49,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "steve",
+   "model": "steve",
+   "index": 50,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joeruka",
+   "model": "joeruka",
+   "index": 51,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "marty",
+   "model": "marty",
+   "index": 52,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "brianv",
+   "model": "brianv",
+   "index": 53,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "brianv2",
+   "model": "BRIANV",
+   "index": 54,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "carlo",
+   "model": "carlo",
+   "index": 55,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "carloz",
+   "model": "carloz",
+   "index": 56,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "eddieo",
+   "model": "eddieo",
+   "index": 57,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "eric",
+   "model": "CITERI",
+   "index": 58,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "hen405",
+   "model": "HEN40S",
+   "index": 59,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joeobd",
+   "model": "joeobd",
+   "index": 60,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joeobld",
+   "model": "joeobld",
+   "index": 61,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joeobld2",
+   "model": "joeobld2",
+   "index": 62,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joespo",
+   "model": "joespo",
+   "index": 63,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joetel",
+   "model": "joetel",
+   "index": 64,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joeukl",
+   "model": "JOEUKL_knirek",
+   "index": 65,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joeukl2",
+   "model": "JOEUKL",
+   "index": 66,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joeup",
+   "model": "joeup",
+   "index": 67,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joevez",
+   "model": "joevez",
+   "index": 68,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "joezml",
+   "model": "joezml",
+   "index": 69,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "leoobd",
+   "model": "leoobd",
+   "index": 70,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "leovez",
+   "model": "leovez",
+   "index": 71,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "lucca",
+   "model": "lucca",
+   "index": 72,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "marty_d",
+   "model": "MARTYDEATH",
+   "index": 73,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "mike",
+   "model": "mike",
+   "index": 74,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "panchu",
+   "model": "panchu",
+   "index": 75,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "pepeobd",
+   "model": "PEPEOB",
+   "index": 76,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "vitmat",
+   "model": "vitmat",
+   "index": 77,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "wong",
+   "model": "wong",
+   "index": 78,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "hchar",
+   "sds": "m14csguard",
+   "model": "PETE",
+   "index": 79,
+   "category": "story",
+   "categoryLabel": "Story characters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cbarma",
+   "model": "cbarma",
+   "index": 80,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cbarma2",
+   "model": "cbarma2",
+   "index": 81,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccerb1",
+   "model": "ccerb1",
+   "index": 82,
+   "category": "black",
+   "categoryLabel": "Black civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccerb2",
+   "model": "ccerb2",
+   "index": 83,
+   "category": "black",
+   "categoryLabel": "Black civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccerb3",
+   "model": "ccerb3",
+   "index": 84,
+   "category": "black",
+   "categoryLabel": "Black civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccerml",
+   "model": "ccerml",
+   "index": 85,
+   "category": "black",
+   "categoryLabel": "Black civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccerml2",
+   "model": "ccerml2",
+   "index": 86,
+   "category": "black",
+   "categoryLabel": "Black civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccerml3",
+   "model": "ccerml3",
+   "index": 87,
+   "category": "black",
+   "categoryLabel": "Black civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccermz",
+   "model": "ccermz",
+   "index": 88,
+   "category": "black",
+   "categoryLabel": "Black civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccerzl",
+   "model": "ccerzl",
+   "index": 89,
+   "category": "black",
+   "categoryLabel": "Black civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccerzl1",
+   "model": "ccerzl1",
+   "index": 90,
+   "category": "black",
+   "categoryLabel": "Black civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccinbg1",
+   "model": "ccinbg1",
+   "index": 91,
+   "category": "chinese",
+   "categoryLabel": "Chinatown",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccinbg2",
+   "model": "ccinbg2",
+   "index": 92,
+   "category": "chinese",
+   "categoryLabel": "Chinatown",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccinbl",
+   "model": "ccinbl",
+   "index": 93,
+   "category": "chinese",
+   "categoryLabel": "Chinatown",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccinga",
+   "model": "ccinga",
+   "index": 94,
+   "category": "chinese",
+   "categoryLabel": "Chinatown",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccinga2",
+   "model": "ccinga2",
+   "index": 95,
+   "category": "chinese",
+   "categoryLabel": "Chinatown",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccinku",
+   "model": "ccinku",
+   "index": 96,
+   "category": "chinese",
+   "categoryLabel": "Chinatown",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccinml",
+   "model": "ccinml",
+   "index": 97,
+   "category": "chinese",
+   "categoryLabel": "Chinatown",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccinri",
+   "model": "ccinri",
+   "index": 98,
+   "category": "chinese",
+   "categoryLabel": "Chinatown",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccinzl",
+   "model": "ccinzl",
+   "index": 99,
+   "category": "chinese",
+   "categoryLabel": "Chinatown",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccinzl2",
+   "model": "ccinzl2",
+   "index": 100,
+   "category": "chinese",
+   "categoryLabel": "Chinatown",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccinzz",
+   "model": "ccinzz",
+   "index": 101,
+   "category": "chinese",
+   "categoryLabel": "Chinatown",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccinzz2",
+   "model": "ccinzz2",
+   "index": 102,
+   "category": "chinese",
+   "categoryLabel": "Chinatown",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccisni",
+   "model": "ccisni",
+   "index": 103,
+   "category": "other",
+   "categoryLabel": "Other",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "ccisni2",
+   "model": "ccisni2",
+   "index": 104,
+   "category": "other",
+   "categoryLabel": "Other",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cdel1",
+   "model": "cdel1",
+   "index": 105,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cdel2",
+   "model": "cdel2",
+   "index": 106,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cdel3",
+   "model": "cdel3",
+   "index": 107,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cdel4",
+   "model": "cdel4",
+   "index": 108,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cdel5",
+   "model": "cdel5",
+   "index": 109,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "driver",
+   "model": "driver",
+   "index": 110,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cdelje",
+   "model": "cdelje",
+   "index": 111,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cdete2",
+   "model": "cdete2",
+   "index": 112,
+   "category": "guards",
+   "categoryLabel": "Guards & detectives",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cdetek",
+   "model": "cdetek",
+   "index": 113,
+   "category": "guards",
+   "categoryLabel": "Guards & detectives",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cerzz",
+   "model": "cerzz",
+   "index": 114,
+   "category": "other",
+   "categoryLabel": "Other",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cfetak1",
+   "model": "cfetak1",
+   "index": 115,
+   "category": "homeless",
+   "categoryLabel": "Homeless & junkies",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cfetak2",
+   "model": "cfetak2",
+   "index": 116,
+   "category": "homeless",
+   "categoryLabel": "Homeless & junkies",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cguard1",
+   "model": "cguard1",
+   "index": 117,
+   "category": "guards",
+   "categoryLabel": "Guards & detectives",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cguard2",
+   "model": "cguard2",
+   "index": 118,
+   "category": "guards",
+   "categoryLabel": "Guards & detectives",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "chlid1",
+   "model": "chlid1",
+   "index": 119,
+   "category": "guards",
+   "categoryLabel": "Guards & detectives",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "chlid2",
+   "model": "chlid2",
+   "index": 120,
+   "category": "guards",
+   "categoryLabel": "Guards & detectives",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "chudrz",
+   "model": "chudrz",
+   "index": 121,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "chudrz2",
+   "model": "chudrz2",
+   "index": 122,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "chudrz3",
+   "model": "chudrz3",
+   "index": 123,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cinfge",
+   "model": "cinfge",
+   "index": 124,
+   "category": "gangsters",
+   "categoryLabel": "Other gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cirand",
+   "model": "cirand",
+   "index": 125,
+   "category": "irish",
+   "categoryLabel": "Irish",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cirga1",
+   "model": "cirga1",
+   "index": 126,
+   "category": "gangsters",
+   "categoryLabel": "Other gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cirga2",
+   "model": "cirga2",
+   "index": 127,
+   "category": "gangsters",
+   "categoryLabel": "Other gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cirinf",
+   "model": "cirinf",
+   "index": 128,
+   "category": "irish",
+   "categoryLabel": "Irish",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cirjoh",
+   "model": "cirjoh",
+   "index": 129,
+   "category": "irish",
+   "categoryLabel": "Irish",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cirpat",
+   "model": "cirpat",
+   "index": 130,
+   "category": "irish",
+   "categoryLabel": "Irish",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cirsea",
+   "model": "cirsea",
+   "index": 131,
+   "category": "irish",
+   "categoryLabel": "Irish",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citant",
+   "model": "citant",
+   "index": 132,
+   "category": "italian",
+   "categoryLabel": "Italian civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga1c",
+   "model": "citga1c",
+   "index": 133,
+   "category": "clemente",
+   "categoryLabel": "Clemente family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga1f",
+   "model": "citga1f",
+   "index": 134,
+   "category": "falcone",
+   "categoryLabel": "Falcone family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga1v",
+   "model": "citga1v",
+   "index": 135,
+   "category": "vinci",
+   "categoryLabel": "Vinci family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga2c",
+   "model": "citga2c",
+   "index": 136,
+   "category": "clemente",
+   "categoryLabel": "Clemente family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga2f",
+   "model": "citga2f",
+   "index": 137,
+   "category": "falcone",
+   "categoryLabel": "Falcone family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga2v",
+   "model": "citga2v",
+   "index": 138,
+   "category": "vinci",
+   "categoryLabel": "Vinci family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga3c",
+   "model": "citga3c",
+   "index": 139,
+   "category": "clemente",
+   "categoryLabel": "Clemente family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga3f",
+   "model": "citga3f",
+   "index": 140,
+   "category": "falcone",
+   "categoryLabel": "Falcone family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga3v",
+   "model": "citga3v",
+   "index": 141,
+   "category": "vinci",
+   "categoryLabel": "Vinci family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga4c",
+   "model": "citga4c",
+   "index": 142,
+   "category": "clemente",
+   "categoryLabel": "Clemente family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga4f",
+   "model": "citga4f",
+   "index": 143,
+   "category": "falcone",
+   "categoryLabel": "Falcone family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga4v",
+   "model": "citga4v",
+   "index": 144,
+   "category": "vinci",
+   "categoryLabel": "Vinci family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga5v",
+   "model": "citga5v",
+   "index": 145,
+   "category": "vinci",
+   "categoryLabel": "Vinci family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga8",
+   "model": "citga8",
+   "index": 146,
+   "category": "gangsters",
+   "categoryLabel": "Other gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga9",
+   "model": "citga9",
+   "index": 147,
+   "category": "gangsters",
+   "categoryLabel": "Other gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga10c",
+   "model": "citga10c",
+   "index": 148,
+   "category": "clemente",
+   "categoryLabel": "Clemente family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga11f",
+   "model": "citga11f",
+   "index": 149,
+   "category": "falcone",
+   "categoryLabel": "Falcone family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga12f",
+   "model": "citga12f",
+   "index": 150,
+   "category": "falcone",
+   "categoryLabel": "Falcone family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citga13c",
+   "model": "citga13c",
+   "index": 151,
+   "category": "clemente",
+   "categoryLabel": "Clemente family gangsters",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citkas",
+   "model": "citkas",
+   "index": 152,
+   "category": "italian",
+   "categoryLabel": "Italian civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citklav",
+   "model": "citklav",
+   "index": 153,
+   "category": "italian",
+   "categoryLabel": "Italian civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citseb",
+   "model": "citseb",
+   "index": 154,
+   "category": "italian",
+   "categoryLabel": "Italian civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citukl",
+   "model": "citukl",
+   "index": 155,
+   "category": "italian",
+   "categoryLabel": "Italian civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citvov1",
+   "model": "citvov1",
+   "index": 156,
+   "category": "italian",
+   "categoryLabel": "Italian civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citvov2",
+   "model": "citvov2",
+   "index": 157,
+   "category": "italian",
+   "categoryLabel": "Italian civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "citzst",
+   "model": "citzst",
+   "index": 158,
+   "category": "italian",
+   "categoryLabel": "Italian civilians",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cjoan",
+   "model": "cjoan",
+   "index": 159,
+   "category": "other",
+   "categoryLabel": "Other",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cmesmz",
+   "model": "cmesmz",
+   "index": 160,
+   "category": "citizens",
+   "categoryLabel": "Citizens",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cmeszl",
+   "model": "cmeszl",
+   "index": 161,
+   "category": "citizens",
+   "categoryLabel": "Citizens",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cmeszl2",
+   "model": "cmeszl2",
+   "index": 162,
+   "category": "citizens",
+   "categoryLabel": "Citizens",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cmeszz",
+   "model": "cmeszz",
+   "index": 163,
+   "category": "citizens",
+   "categoryLabel": "Citizens",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cmeszz2",
+   "model": "cmeszz2",
+   "index": 164,
+   "category": "citizens",
+   "categoryLabel": "Citizens",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cmeszz3",
+   "model": "cmeszz3",
+   "index": 165,
+   "category": "citizens",
+   "categoryLabel": "Citizens",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cmot1",
+   "model": "cmot1",
+   "index": 166,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cmot2",
+   "model": "cmot2",
+   "index": 167,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cmot3",
+   "model": "cmot3",
+   "index": 168,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cmot4",
+   "model": "cmot4",
+   "index": 169,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cmotbo",
+   "model": "cmotbo",
+   "index": 170,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cmrtvl",
+   "model": "cmrtvl",
+   "index": 171,
+   "category": "other",
+   "categoryLabel": "Other",
+   "hidden": true
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpr1ce",
+   "model": "cpr1ce",
+   "index": 172,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpr2st",
+   "model": "cpr2st",
+   "index": 173,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpr3zm",
+   "model": "cpr3zm",
+   "index": 174,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpr4",
+   "model": "cpr4",
+   "index": 175,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpr5",
+   "model": "cpr5",
+   "index": 176,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpr7",
+   "model": "cpr7",
+   "index": 177,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpros1l",
+   "model": "cpros1l",
+   "index": 178,
+   "category": "nightlife",
+   "categoryLabel": "Nightlife",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpros1n_low",
+   "model": "cpros1n_low",
+   "index": 179,
+   "category": "nightlife",
+   "categoryLabel": "Nightlife",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpros1z",
+   "model": "cpros1z",
+   "index": 180,
+   "category": "nightlife",
+   "categoryLabel": "Nightlife",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpros2l",
+   "model": "cpros2l",
+   "index": 181,
+   "category": "nightlife",
+   "categoryLabel": "Nightlife",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpros2z",
+   "model": "cpros2z",
+   "index": 182,
+   "category": "nightlife",
+   "categoryLabel": "Nightlife",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpros3l",
+   "model": "cpros3l",
+   "index": 183,
+   "category": "nightlife",
+   "categoryLabel": "Nightlife",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpros3z",
+   "model": "cpros3z",
+   "index": 184,
+   "category": "nightlife",
+   "categoryLabel": "Nightlife",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpros6l",
+   "model": "cpros6l",
+   "index": 185,
+   "category": "nightlife",
+   "categoryLabel": "Nightlife",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpros6z",
+   "model": "cpros6z",
+   "index": 186,
+   "category": "nightlife",
+   "categoryLabel": "Nightlife",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cpump1",
+   "model": "cpump1",
+   "index": 187,
+   "category": "workers",
+   "categoryLabel": "Workers, barmen & drivers",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "csicde",
+   "model": "csicde",
+   "index": 188,
+   "category": "sicilian",
+   "categoryLabel": "Sicilians (old country)",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "csicde2",
+   "model": "csicde2",
+   "index": 189,
+   "category": "sicilian",
+   "categoryLabel": "Sicilians (old country)",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "csicde3",
+   "model": "csicde3",
+   "index": 190,
+   "category": "sicilian",
+   "categoryLabel": "Sicilians (old country)",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "csicmu",
+   "model": "csicmu",
+   "index": 191,
+   "category": "sicilian",
+   "categoryLabel": "Sicilians (old country)",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "csicmu3",
+   "model": "csicmu3",
+   "index": 192,
+   "category": "sicilian",
+   "categoryLabel": "Sicilians (old country)",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "csicze",
+   "model": "csicze",
+   "index": 193,
+   "category": "sicilian",
+   "categoryLabel": "Sicilians (old country)",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "csicze2",
+   "model": "csicze2",
+   "index": 194,
+   "category": "sicilian",
+   "categoryLabel": "Sicilians (old country)",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "csicze3",
+   "model": "csicze3",
+   "index": 195,
+   "category": "sicilian",
+   "categoryLabel": "Sicilians (old country)",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "csomra",
+   "model": "csomra",
+   "index": 196,
+   "category": "homeless",
+   "categoryLabel": "Homeless & junkies",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "csomra2",
+   "model": "csomra2",
+   "index": 197,
+   "category": "homeless",
+   "categoryLabel": "Homeless & junkies",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvez1",
+   "model": "cvez1",
+   "index": 198,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvez2",
+   "model": "cvez2",
+   "index": 199,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvez3",
+   "model": "cvez3",
+   "index": 200,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvez4",
+   "model": "cvez4",
+   "index": 201,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvez5",
+   "model": "cvez5",
+   "index": 202,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvez6",
+   "model": "cvez6",
+   "index": 203,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvez7",
+   "model": "cvez7",
+   "index": 204,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvezci1",
+   "model": "cvezci1",
+   "index": 205,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvezci2",
+   "model": "cvezci2",
+   "index": 206,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvezci3",
+   "model": "cvezci3",
+   "index": 207,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvezedv",
+   "model": "cvezedv",
+   "index": 208,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvezga1",
+   "model": "cvezga1",
+   "index": 209,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvezga2",
+   "model": "cvezga2",
+   "index": 210,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvezjim",
+   "model": "cvezjim",
+   "index": 211,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvezjon",
+   "model": "cvezjon",
+   "index": 212,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "cvezvin",
+   "model": "cvezvin",
+   "index": 213,
+   "category": "prisoners",
+   "categoryLabel": "Prisoners",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "m03_maria",
+   "model": "CITZST2",
+   "index": 214,
+   "category": "other",
+   "categoryLabel": "Other",
+   "hidden": false
+  },
+  {
+   "folder": "traffic",
+   "sds": "m14_sqmnf_tommy",
+   "model": "TOMANG",
+   "index": 215,
+   "category": "other",
+   "categoryLabel": "Other",
+   "hidden": false
+  },
+  {
+   "folder": "police_char",
+   "sds": "m11police",
+   "model": "CPOLI1",
+   "index": 216,
+   "category": "police",
+   "categoryLabel": "Police",
+   "hidden": false
+  },
+  {
+   "folder": "police_char",
+   "sds": "m14china_pol",
+   "model": "CCINGA2",
+   "index": 217,
+   "category": "police",
+   "categoryLabel": "Police",
+   "hidden": false
+  },
+  {
+   "folder": "police_char",
+   "sds": "vitbik",
+   "model": "vitbik",
+   "index": 218,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "police_char",
+   "sds": "vitcow",
+   "model": "vitcow",
+   "index": 219,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "police_char",
+   "sds": "vitstar",
+   "model": "vitstar",
+   "index": 220,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "police_char",
+   "sds": "vitreb",
+   "model": "vitreb",
+   "index": 221,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "police_char",
+   "sds": "vitschool",
+   "model": "vitschool",
+   "index": 222,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "police_char",
+   "sds": "vitsuit",
+   "model": "vitsuit",
+   "index": 223,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "police_char",
+   "sds": "vittux",
+   "model": "vittux",
+   "index": 224,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "script",
+   "sds": "m01_vojaci3",
+   "model": "CORPORAL",
+   "index": 225,
+   "category": "script",
+   "categoryLabel": "Mission characters",
+   "hidden": false
+  },
+  {
+   "folder": "script",
+   "sds": "m01_vojaci3",
+   "model": "WILLIAMS",
+   "index": 226,
+   "category": "script",
+   "categoryLabel": "Mission characters",
+   "hidden": false
+  },
+  {
+   "folder": "script",
+   "sds": "m01_vojaci2",
+   "model": "ITVOJ2",
+   "index": 227,
+   "category": "script",
+   "categoryLabel": "Mission characters",
+   "hidden": false
+  },
+  {
+   "folder": "script",
+   "sds": "dlc_10_enemies",
+   "model": "BPVEST1",
+   "index": 228,
+   "category": "script",
+   "categoryLabel": "Mission characters",
+   "hidden": false
+  },
+  {
+   "folder": "script",
+   "sds": "dlc_10_enemies",
+   "model": "BPVEST2",
+   "index": 229,
+   "category": "script",
+   "categoryLabel": "Mission characters",
+   "hidden": false
+  },
+  {
+   "folder": "script",
+   "sds": "dlc_harry",
+   "model": "CIRHAR",
+   "index": 230,
+   "category": "script",
+   "categoryLabel": "Mission characters",
+   "hidden": false
+  },
+  {
+   "folder": "script",
+   "sds": "dlc_sm_owner",
+   "model": "OWNERZ",
+   "index": 231,
+   "category": "script",
+   "categoryLabel": "Mission characters",
+   "hidden": false
+  },
+  {
+   "folder": "script",
+   "sds": "dlc_prostitutenaked",
+   "model": "CPROS6N",
+   "index": 232,
+   "category": "script",
+   "categoryLabel": "Mission characters",
+   "hidden": true
+  },
+  {
+   "folder": "script",
+   "sds": "joeksl2",
+   "model": "joeksl2",
+   "index": 233,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "script",
+   "sds": "joebryl2",
+   "model": "joebryl2",
+   "index": 234,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  },
+  {
+   "folder": "script",
+   "sds": "joeciv2",
+   "model": "joeciv2",
+   "index": 235,
+   "category": "player",
+   "categoryLabel": "Vito, Joe & Jimmy outfits",
+   "hidden": false
+  }
+ ]
+}

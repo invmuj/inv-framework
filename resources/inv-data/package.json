@@ -1,0 +1,12 @@
+{
+  "name": "inv-data",
+  "version": "0.1.0",
+  "author": "INV",
+  "description": "INV database access: MySQL pool, transactions, per-resource migrations",
+  "mafiahub": {
+    "serverScripts": ["server/main.js"],
+    "exports": ["db"],
+    "priority": 1,
+    "errorBehavior": "stop"
+  }
+}

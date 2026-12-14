@@ -1,0 +1,75 @@
+/* Inventory layout on top of m2.css (the inv-menu look). */
+
+#inv-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 30px;
+  padding-top: 16vh;
+  font-family: var(--font-type);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.inv-card {
+  --width: 380px;
+  --rows: 9;
+  position: relative;
+  width: var(--width);
+  pointer-events: auto;
+  transition: opacity 0.15s, filter 0.15s;
+}
+.inv-card[hidden] { display: none; }
+.inv-card.is-idle { filter: brightness(0.72) saturate(0.7); }
+.inv-card.is-idle .m2-item.is-selected { background: rgba(233, 220, 189, 0.1); color: var(--ink); box-shadow: inset 4px 0 0 var(--gold-dim); animation: none; }
+.inv-card.is-idle .m2-item.is-selected::before { background: var(--gold-dim); }
+.inv-card.is-idle .is-selected .inv-count { color: var(--gold); }
+.inv-card.is-idle .is-selected .inv-weight { color: var(--ink-faint); }
+
+.inv-card .m2-footer { flex-wrap: wrap; row-gap: 6px; }
+.inv-card .m2-keys { flex-wrap: wrap; gap: 6px 10px; }
+.inv-card .m2-count { flex-shrink: 0; margin-left: auto; }
+
+.inv-gauge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 9px;
+  border-bottom: 1px solid var(--gold-dim);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+.inv-gauge-bar {
+  flex: 1;
+  height: 5px;
+  border: 1px solid var(--gold-dim);
+  background: #0c0906;
+}
+.inv-gauge-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+  transition: width 0.25s ease-out;
+}
+.inv-gauge-fill.is-full { background: linear-gradient(90deg, #6d1712, var(--red)); }
+
+.inv-empty {
+  padding: 22px 18px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.inv-count { color: var(--gold); font-size: 13px; }
+.is-selected .inv-count { color: var(--select-accent); }
+.inv-weight { font-size: 10px; color: var(--ink-faint); min-width: 44px; text-align: right; }
+.is-selected .inv-weight { color: rgba(27, 20, 12, 0.55); }
+
+.inv-actions { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.inv-action { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-style: normal; font-family: var(--font-serif); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-dim); }
+.inv-action:hover { color: var(--ink); }
+.inv-action:hover .m2-cap { border-color: var(--gold); }

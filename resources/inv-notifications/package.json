@@ -1,0 +1,17 @@
+{
+  "name": "inv-notifications",
+  "version": "0.1.0",
+  "author": "INV",
+  "description": "INV notifications: period cards (info, success, warning, error, money) with colour codes, from the INV notification mockup. Every core.notify uses them",
+  "mafiahub": {
+    "serverScripts": ["server/main.js"],
+    "clientScripts": ["client/main.js"],
+    "files": ["ui/**"],
+    "exports": ["notify"],
+    "resourceDependencies": [
+      { "name": "inv-core", "version": ">=0.1.0" }
+    ],
+    "priority": 12,
+    "errorBehavior": "stop"
+  }
+}

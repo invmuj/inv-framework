@@ -1,0 +1,19 @@
+{
+  "name": "inv-player",
+  "version": "0.1.0",
+  "author": "INV",
+  "description": "INV player: look (first look picked at random and kept), last position, personal menu on M (animations, walk style, outfit)",
+  "mafiahub": {
+    "serverScripts": ["server/main.js"],
+    "clientScripts": ["client/main.js"],
+    "exports": ["player"],
+    "resourceDependencies": [
+      { "name": "inv-data", "version": ">=0.1.0" },
+      { "name": "inv-core", "version": ">=0.1.0" },
+      { "name": "inv-menu", "version": ">=0.1.0" }
+    ],
+    "priority": 25,
+    "errorBehavior": "stop",
+    "files": []
+  }
+}

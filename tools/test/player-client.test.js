@@ -1,0 +1,28 @@
+require("./setup");
+const assert = require("node:assert");
+const path = require("node:path");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const binds = new Map(), handlers = new Map(), toServer = [];
+let enabled = true;
+globalThis.Key = { bind: (name, state, fn) => { binds.set(name, fn); return true; } };
+globalThis.Controls = { isEnabled: () => enabled, setEnabled: (v) => { enabled = v; } };
+globalThis.Events = { on: (n, f) => handlers.set(n, f), emitServer: (n, d) => toServer.push([n, d]) };
+require(path.join(__dirname, "..", "..", "resources", "inv-player", "client", "main.js"));
+(async () => {
+    binds.get("w")();
+    assert.equal(toServer.length, 0, "walking with nothing playing sends nothing");
+    handlers.get("inv-player:animStarted")({});
+    enabled = false;
+    await sleep(250);
+    assert.equal(enabled, true, "controls given back while the animation plays");
+    binds.get("w")();
+    assert.deepEqual(toServer.at(-1), ["inv-player:stopAnim", { moved: true }]);
+    binds.get("X")();
+    assert.deepEqual(toServer.at(-1), ["inv-player:stopAnim", {}]);
+    handlers.get("inv-player:animStopped")({});
+    const n = toServer.length;
+    binds.get("w")();
+    assert.equal(toServer.length, n);
+    console.log("CLIENT PASS");
+    process.exit(0);
+})().catch((err) => { console.error(err); process.exit(1); });

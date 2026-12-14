@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>INV notifications</title>
+  <link rel="stylesheet" href="notify.css">
+  <style>html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }</style>
+</head>
+<body>
+  <script src="notify.js"></script>
+  <script>
+    // M2O bridge: the client script forwards server messages here.
+    window.addEventListener("inv-notifications:message", (event) => {
+      const d = event.detail || {};
+      if (d.action === "notify") M2Notify.show(d);
+      else if (d.action === "hide") M2Notify.hide(d.id);
+      else if (d.action === "clear") M2Notify.clear();
+      else if (d.action === "config") window.postMessage({ action: "notifyConfig", config: d.config }, "*");
+    });
+    if (typeof callEvent === "function") callEvent("ui:ready", "{}");
+  </script>
+</body>
+</html>

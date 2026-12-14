@@ -1,0 +1,36 @@
+{
+  "name": "inv-organizations",
+  "version": "0.1.0",
+  "author": "INV",
+  "description": "INV organizations: the families, the police and other outfits (members, ranks, treasuries, teams), and the protection racket: hidden boxes in businesses, frighten the owner and he pays your family",
+  "mafiahub": {
+    "serverScripts": [
+      "server/main.js"
+    ],
+    "exports": [
+      "organizations"
+    ],
+    "resourceDependencies": [
+      {
+        "name": "inv-data",
+        "version": ">=0.1.0"
+      },
+      {
+        "name": "inv-core",
+        "version": ">=0.1.0"
+      },
+      {
+        "name": "inv-menu",
+        "version": ">=0.1.0"
+      },
+      {
+        "name": "inv-player",
+        "version": ">=0.1.0",
+        "optional": true
+      }
+    ],
+    "priority": 45,
+    "errorBehavior": "stop",
+    "files": []
+  }
+}
