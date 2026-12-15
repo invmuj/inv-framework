@@ -16,7 +16,7 @@ Every change saves within half a second.
 ## How it behaves
 
 - NPCs appear within 120 m of a player and inside their hours, nearest first, at most 16 at once. The NPC you are editing always shows.
-- Parked cars are always out (at most 200). The engine only streams them to players nearby, and every spawn or destroy prints a `Vehicle spawned/destroyed` debug line in the console, so they aren't recycled by distance. An unlocked car that gets driven off is left to the driver and removed two minutes after everyone has gone; a new one is parked in its place.
+- Parked cars are always out (at most 200). The engine only streams them to players nearby, and every spawn or destroy prints a `Vehicle spawned/destroyed` debug line in the console, so they aren't recycled by distance. An unlocked car that gets driven off is left to the driver and removed two minutes after everyone has gone; a new one is parked in its place. A parked car is never destroyed, locked or given a new model while someone sits in it or stands right at it (that left players stuck once they got out); changes wait until it's empty. A parked car that sinks into the ground is put back on its spot.
 - Only the normal world (virtual world 0).
 
 ## Limits in M2O 1.8.2

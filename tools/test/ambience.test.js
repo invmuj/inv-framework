@@ -201,8 +201,10 @@ function conn(accountId, nickname) {
     await sleep(160); fromClient(p1, "inv-menu:cancel", { namespace: "inv-ambience", name: "cars" }); await sleep(50);
     await change("car", "Random car for the zone", true);
     await sleep(160); fromClient(p1, "inv-menu:cancel", { namespace: "inv-ambience", name: "car" }); await sleep(50);
-    assert.equal(car.locked, true, "locked again when the editor closes");
+    assert.equal(car.locked, false, "never locked while you sit in it");
     p1.seatedIn = null;
+    p1.position = new Vector3(5000, 0, 0); amb.tick();
+    assert.equal(car.locked, true, "locked again once the editor is done and nobody is at it");
 
     const spawnedBefore = vehicles.length;
     p1.position = new Vector3(5000, 0, 0); amb.tick(); amb.tick();
@@ -230,8 +232,11 @@ function conn(accountId, nickname) {
     assert.equal(rows[1].model, "smith_v8", "parking from inside a car keeps its model");
     assert.equal(vehicles.filter((v) => v.model === "smith_v8").length, 1, "the car is adopted, not duplicated");
     await sleep(160); fromClient(p1, "inv-menu:cancel", { namespace: "inv-ambience", name: "car" }); await sleep(50);
-    assert.equal(p1.vehicle.locked, true);
-    p1.vehicle = null;
+    assert.equal(p1.vehicle.locked, false, "not locked with you in it");
+    const adopted = p1.vehicle;
+    p1.vehicle = null; p1.position = new Vector3(5000, 0, 0); amb.tick();
+    assert.equal(adopted.locked, true, "locked once you are out and away");
+    p1.position = new Vector3(0, 0, 0);
 
     // a car standing on a parked spot holds the respawn back
     const spot = (await db.query("SELECT * FROM inv_ambience_cars ORDER BY id"))[0];

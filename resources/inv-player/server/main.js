@@ -1,5 +1,6 @@
 const RES = "inv-player";
 const POSITION_SAVE_MS = 60000;
+const SNAPSHOT_MS = 3000;
 const PAGE = 40;
 const MAX_FAVOURITES = 30;
 const OUTFIT_COLOURS = 8;
@@ -204,23 +205,61 @@ function applyWalkStyle(player, profile) {
 
 // --- Last position (ESX style) ---------------------------------------------------------------------
 
+// Nothing in Empire Bay is this far down: a body there has fallen through the map and is never saved.
+const LOWEST_Z = -250;
+const HIGHEST_Z = 200; // above every roof: a body this high is held in the air, not standing anywhere
+
+function atOrigin(p) {
+    return Math.abs(Number(p.x)) < 0.5 && Math.abs(Number(p.y)) < 0.5 && Math.abs(Number(p.z)) < 0.5;
+}
+
 function positionOf(player) {
     if (player.virtualWorld) return null;
     const vehicle = player.getVehicle ? player.getVehicle() : null;
     const pos = (vehicle || player).position;
     if (!pos || ![pos.x, pos.y, pos.z].every(Number.isFinite)) return null;
+    if (atOrigin(pos) || pos.z < LOWEST_Z || pos.z > HIGHEST_Z) return null;
     const rot = player.rotation || { w: 1, x: 0, y: 0, z: 0 };
     return { x: pos.x, y: pos.y, z: pos.z + (vehicle ? 1 : 0), rot };
 }
 
-async function savePosition(player, profile) {
-    if (!rememberPosition() || !profile.positionReady) return;
-    let pos;
+// What we last saw of each player, every few seconds: once a player is leaving the game no longer says
+// where they stood (0, 0, 0) or what they carried, so leaving falls back on this.
+function snapshot(player, profile) {
+    if (!profile.positionReady || dropping.has(player.id)) return; // held in the air: not a place to keep
     try {
-        pos = positionOf(player);
+        const pos = positionOf(player);
+        if (pos) profile.lastPos = pos;
     } catch (err) {
-        return;
+        // gone
     }
+    if (profile.loadoutReady) {
+        const weapons = carried(player);
+        if (weapons) profile.lastWeapons = weapons;
+    }
+}
+
+function snapshotAll() {
+    for (const player of onlinePlayers()) {
+        const profile = profiles.get(player.id);
+        if (profile) snapshot(player, profile);
+    }
+}
+
+// gone: they have already left the game, which may answer 0, 0, 0 and no weapons by now: a position that
+// can't be right is skipped (the last snapshot counts) and the weapons come from the snapshot.
+async function savePosition(player, profile, gone = false) {
+    if (!rememberPosition() || !profile.positionReady) return;
+    if (!gone) snapshot(player, profile);
+    else if (!dropping.has(player.id)) {
+        try {
+            const pos = positionOf(player);
+            if (pos) profile.lastPos = pos;
+        } catch (err) {
+            // gone
+        }
+    }
+    const pos = profile.lastPos;
     if (!pos) return;
     profile.position = { x: pos.x, y: pos.y, z: pos.z, rw: pos.rot.w, rx: pos.rot.x, ry: pos.rot.y, rz: pos.rot.z };
     await db.execute(
@@ -245,10 +284,11 @@ const BELOW_GROUND_M = 2;
 const UNSTUCK_COOLDOWN_MS = 120000;
 const lastUnstuck = new Map();
 
-async function groundUnder(player) {
+async function groundUnder(player, fromAbove = false) {
     const p = player.position;
+    const probe = fromAbove ? { x: p.x, y: p.y, z: p.z, from: 1000, range: 1300 } : { x: p.x, y: p.y, z: p.z };
     try {
-        const answer = await core.request(player, `${RES}:groundAt`, { x: p.x, y: p.y, z: p.z }, 3000);
+        const answer = await core.request(player, `${RES}:groundAt`, probe, 3000);
         return answer && Number.isFinite(answer.z) ? answer.z : null;
     } catch (err) {
         return null;
@@ -257,7 +297,7 @@ async function groundUnder(player) {
 
 async function liftIfBelow(player, force = false) {
     if (player.getVehicle && player.getVehicle()) return false;
-    const ground = await groundUnder(player);
+    const ground = await groundUnder(player, true);
     if (ground === null) return false;
     const p = player.position;
     if (!force && p.z >= ground - BELOW_GROUND_M) return false;
@@ -265,10 +305,48 @@ async function liftIfBelow(player, force = false) {
     return true;
 }
 
+// The client saw the body drop fast. Look for the ground from high above the spot (the body may already be
+// far under it): under it, put the body back where it last stood, or on top of the ground.
+const FALL_BACK_MAX_M = 600;
+function wireFalling() {
+    core.onClient(RES, `${RES}:falling`, {
+        rateMs: 3000,
+        schema: { type: "object", fields: { x: { type: "number", optional: true }, y: { type: "number", optional: true }, z: { type: "number", optional: true } } },
+    }, async (player, data) => {
+        const profile = profiles.get(player.id);
+        if (!profile || !profile.positionReady || (player.getVehicle && player.getVehicle())) return; // still being put in place after joining
+        const ground = await groundUnder(player, true);
+        const p = player.position;
+        if (ground !== null && p.z >= ground - BELOW_GROUND_M) return; // above the ground: a real fall (a roof, a bridge)
+        if (dropping.has(player.id)) return;
+        const back = data && [data.x, data.y, data.z].every(Number.isFinite) && data.z > LOWEST_Z && data.z < HIGHEST_Z && (ground === null || data.z > ground - BELOW_GROUND_M - 5) ? data : null;
+        const near = (s) => s && Math.hypot(s.x - p.x, s.y - p.y) < FALL_BACK_MAX_M;
+        const seen = profile.lastPos && near(profile.lastPos) && profile.lastPos.z > p.z + 20 ? profile.lastPos : null;
+        if (ground === null) {
+            // The city hasn't loaded here: held where they last stood, never sent up into the sky, and let go
+            // once it has loaded.
+            const stood = near(back) ? back : seen;
+            return dropOnGround(player, stood ? stood.x : p.x, stood ? stood.y : p.y, stood ? stood.z : null).catch((err) => core.log(RES, `holding ${player.nickname} failed: ${err.message}`, "warn"));
+        }
+        if (near(back)) {
+            player.position = new Vector3(back.x, back.y, back.z + 1);
+            return core.log(RES, `${player.nickname} fell through the map; put back where they last stood`);
+        }
+        player.position = new Vector3(p.x, p.y, ground + 1);
+        core.log(RES, `${player.nickname} fell through the map; put back on the ground`);
+    });
+}
+
 async function watchLanding(player) {
     for (let i = 0; i < GROUND_CHECKS; i++) {
         await new Promise((resolve) => setTimeout(resolve, GROUND_CHECK_EVERY_MS));
-        if (!profiles.has(player.id)) return;
+        if (!profiles.has(player.id) || dropping.has(player.id)) return;
+        try {
+            const p = player.position;
+            if (p.z < LOWEST_Z) return dropOnGround(player, p.x, p.y);
+        } catch (err) {
+            return;
+        }
         if (await liftIfBelow(player)) {
             core.log(RES, `${player.nickname} was under the map after joining; put back on the ground`);
             return;
@@ -277,14 +355,123 @@ async function watchLanding(player) {
 }
 
 function restorePosition(player, profile) {
-    if (!rememberPosition() || !profile.position) return;
+    if (!rememberPosition() || !profile.position) return null;
     const p = profile.position;
-    player.position = new Vector3(p.x, p.y, p.z + 0.3);
+    const target = { x: p.x, y: p.y, z: p.z + 0.3, rot: { w: p.rw, x: p.rx, y: p.ry, z: p.rz } };
+    if (p.z < LOWEST_Z || p.z > HIGHEST_Z || atOrigin(p)) {
+        // A bad save (under the map, in the sky, or 0, 0, 0 from an older version): the height is found again from
+        // above, or they go to a safe place.
+        if (atOrigin(p)) {
+            const safe = safePlaceNear(p.x, p.y);
+            Object.assign(target, { x: safe.x, y: safe.y, z: safe.z + 0.3 });
+            placeAt(player, target);
+            return target;
+        }
+        target.z = HOLD_Z;
+        placeAt(player, target);
+        dropOnGround(player, p.x, p.y).catch(() => {});
+        return target;
+    }
+    placeAt(player, target);
+    return target;
+}
+
+// Held still above (x, y) until the city there has loaded, then put on the ground. stoodZ: the height they last
+// stood at on that spot, when known; then they are held right there (not in the sky). If the ground never
+// loads, they go to a safe place instead of being dropped from high up.
+const HOLD_Z = 250;
+const HOLD_EVERY_MS = 500;
+const HOLD_FOR_MS = 15000;
+const dropping = new Set();
+async function dropOnGround(player, x, y, stoodZ = null) {
+    if (dropping.has(player.id)) return false;
+    dropping.add(player.id);
+    const name = player.nickname;
+    const holdZ = Number.isFinite(stoodZ) ? stoodZ + 0.5 : HOLD_Z;
+    player.emit(`${RES}:hold`, JSON.stringify({ on: true }));
+    let ground = null;
     try {
-        player.rotation = new Quaternion(p.rw, p.rx, p.ry, p.rz);
+        for (let waited = 0; waited < HOLD_FOR_MS && ground === null; waited += HOLD_EVERY_MS) {
+            player.position = new Vector3(x, y, holdZ);
+            await new Promise((resolve) => setTimeout(resolve, HOLD_EVERY_MS));
+            try {
+                const answer = await core.request(player, `${RES}:groundAt`, { x, y, z: 0, from: 1000, range: 1300 }, 3000);
+                ground = answer && Number.isFinite(answer.z) && answer.z > LOWEST_Z ? answer.z : null;
+            } catch (err) {
+                ground = null;
+            }
+        }
+        if (Number.isFinite(stoodZ)) {
+            player.position = new Vector3(x, y, stoodZ + 0.5);
+            core.log(RES, `${name}: the city hadn't loaded under them; held where they stood until it had${ground === null ? " (it still hasn't)" : ""}`);
+        } else if (ground !== null) {
+            player.position = new Vector3(x, y, ground + 1);
+            core.log(RES, `${name} was under the map; put on the ground at ${x.toFixed(1)}, ${y.toFixed(1)}`);
+        } else {
+            const safe = safePlaceNear(x, y);
+            player.position = new Vector3(safe.x, safe.y, safe.z + 0.3);
+            core.log(RES, `${name}: the ground at ${x.toFixed(1)}, ${y.toFixed(1)} didn't load; moved to ${safe.name || "a safe place"}`, "warn");
+        }
+    } finally {
+        dropping.delete(player.id);
+        try {
+            player.emit(`${RES}:hold`, JSON.stringify({ on: false }));
+        } catch (err) {
+            // gone
+        }
+    }
+    return ground !== null;
+}
+
+// Where a player goes when the ground under their spot never loads: the nearest of inv.config.json
+// "safeSpots" ([{ name, x, y, z }]), or the train station.
+const DEFAULT_SAFE_SPOT = { name: "the train station", x: -556.53, y: 1684.66, z: -22.24 };
+function safePlaceNear(x, y) {
+    const spots = core.getSetting("safeSpots");
+    const ok = (p) => p && [p.x, p.y, p.z].every(Number.isFinite);
+    const places = (Array.isArray(spots) ? spots : []).filter(ok);
+    let best = null;
+    for (const p of places) if (!best || Math.hypot(p.x - x, p.y - y) < Math.hypot(best.x - x, best.y - y)) best = p;
+    return best || DEFAULT_SAFE_SPOT;
+}
+
+function placeAt(player, target) {
+    player.position = new Vector3(target.x, target.y, target.z);
+    try {
+        player.rotation = new Quaternion(target.rot.w, target.rot.x, target.rot.y, target.rot.z);
     } catch (err) {
         // facing is a nicety
     }
+}
+
+// Just after joining, the game still has the player at its own spawn and sends that position back, which
+// can undo the move. So the server looks again a few times and puts them back on their spot while they are
+// far from it. Their position is saved only once they are really there.
+const SETTLE_CHECKS_MS = [1200, 3000, 6000, 10000];
+const SETTLED_M = 25;
+async function settleAt(player, profile, target) {
+    let moved = 0;
+    let before = 0;
+    for (const ms of SETTLE_CHECKS_MS) {
+        await new Promise((resolve) => setTimeout(resolve, ms - before));
+        before = ms;
+        if (profiles.get(player.id) !== profile) return false;
+        if (dropping.has(player.id)) return true;
+        let p;
+        try {
+            p = player.position;
+        } catch (err) {
+            return false;
+        }
+        if (Math.hypot(p.x - target.x, p.y - target.y) <= SETTLED_M && !atOrigin(p)) {
+            if (moved) core.log(RES, `${player.nickname} was moved back to the game's spawn after joining; put on their spot again (${moved}x)`);
+            return true;
+        }
+        moved++;
+        placeAt(player, target);
+    }
+    core.log(RES, `${player.nickname} could not be kept at ${target.x.toFixed(1)}, ${target.y.toFixed(1)}, ${target.z.toFixed(1)} after joining`, "warn");
+    return false;
 }
 
 function onlinePlayers() {
@@ -312,9 +499,11 @@ function carried(player) {
         .filter((w) => Number.isInteger(w.weaponId) && w.weaponId > 0);
 }
 
-async function saveLoadout(player, profile) {
+async function saveLoadout(player, profile, gone = false) {
     if (!profile || !profile.loadoutReady) return;
-    const weapons = carried(player);
+    let weapons = carried(player);
+    // Gone: the game may already answer an empty list; then what they carried a moment ago counts.
+    if (gone && (!weapons || !weapons.length)) weapons = profile.lastWeapons;
     if (!weapons) return;
     await db.transaction(async (tx) => {
         await tx.execute("DELETE FROM inv_player_weapons WHERE account_id = ?", [profile.accountId]);
@@ -368,11 +557,19 @@ async function startPlayer(player, fresh) {
     const { profile, created } = await ensureProfile(session.accountId);
     profiles.set(player.id, profile);
     applyLook(player, profile);
-    if (fresh) {
-        restorePosition(player, profile);
-        if (profile.position) watchLanding(player).catch((err) => core.log(RES, `landing check for ${player.nickname} failed: ${err.message}`, "warn"));
+    const target = fresh ? restorePosition(player, profile) : null;
+    if (target) {
+        core.log(RES, `${player.nickname} joins at ${target.x.toFixed(1)}, ${target.y.toFixed(1)}, ${target.z.toFixed(1)}`);
+        settleAt(player, profile, target)
+            .then(() => {
+                if (profiles.get(player.id) !== profile) return;
+                profile.positionReady = true;
+                return watchLanding(player);
+            })
+            .catch((err) => core.log(RES, `placing ${player.nickname} failed: ${err.message}`, "warn"));
+    } else {
+        profile.positionReady = true;
     }
-    profile.positionReady = true;
     if (fresh) {
         const count = await restoreLoadout(player, profile);
         setTimeout(() => markLoadoutReady(player), count ? LOADOUT_READY_MS : 0);
@@ -879,8 +1076,8 @@ Events.on("inv-core:sessionEnded", (player) => {
     profiles.delete(player.id);
     clearTimeout(loadoutTimers.get(player.id));
     loadoutTimers.delete(player.id);
-    if (profile) savePosition(player, profile).catch((err) => core.log(RES, `saving position of ${player.nickname} failed: ${err.message}`, "warn"));
-    if (profile) saveLoadout(player, profile).catch((err) => core.log(RES, `saving weapons of ${player.nickname} failed: ${err.message}`, "warn"));
+    if (profile) savePosition(player, profile, true).catch((err) => core.log(RES, `saving position of ${player.nickname} failed: ${err.message}`, "warn"));
+    if (profile) saveLoadout(player, profile, true).catch((err) => core.log(RES, `saving weapons of ${player.nickname} failed: ${err.message}`, "warn"));
 });
 
 Events.on("playerSpawn", (player) => {
@@ -895,7 +1092,9 @@ Events.on("resourceStart", (resourceName) => {
         .then(() => db.migrate(RES, MIGRATIONS))
         .then(async () => {
             wireClient();
+            wireFalling();
             registerCommands();
+            core.scheduler.every(RES, "snapshot players", SNAPSHOT_MS, snapshotAll);
             core.scheduler.every(RES, "save positions", POSITION_SAVE_MS, saveAllPositions);
             for (const player of onlinePlayers()) if (sessionOf(player)) await startPlayer(player, false);
             const animCount = lists.playerCategories.reduce((n, c) => n + c.scenes.length, 0);

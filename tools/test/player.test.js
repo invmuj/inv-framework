@@ -125,7 +125,7 @@ function conn(accountId, nickname) {
     assert.equal(back.rotation.w, 0.7, "facing too");
     assert.equal(back.model, p1.model, "same look as before");
     back.position = new Vector3(-150.5, 420.25, -80);
-    await sleep(2300);
+    await sleep(3700); // settled first (1.2 s), then the landing check (every 2 s)
     assert.deepEqual([back.position.x, back.position.y, back.position.z], [-150.5, 420.25, -11], "fell under the map after joining: lifted onto the ground");
     back.virtualWorld = 3; back.position = new Vector3(1, 2, 3);
     trigger("playerDisconnect", back); players.splice(players.indexOf(back), 1); await sleep(100);
@@ -285,6 +285,29 @@ function conn(accountId, nickname) {
     trigger("inv-core:sessionEnded", t2);
     rows = await db.query("SELECT COUNT(*) AS n FROM inv_player_weapons WHERE account_id = ?", [C]);
     assert.equal(Number(rows[0].n), 2, "an empty report right after joining doesn't wipe the loadout");
+    // Leaving: the game may already say 0, 0, 0; the last snapshot is saved instead
+    const D = "d".repeat(32);
+    const p9 = makePlayer(9, "Henry", D, [0, 0, 0]); players.push(p9);
+    trigger("playerConnect", p9); await sleep(150);
+    p9.position = new Vector3(-300, 500, -15);
+    await sleep(3300);
+    p9.position = new Vector3(0, 0, 0);
+    trigger("playerDisconnect", p9); players.splice(players.indexOf(p9), 1); await sleep(150);
+    row = await db.one("SELECT x, y, z FROM inv_player_profiles WHERE account_id = ?", [D]);
+    assert.deepEqual([Number(row.x), Number(row.y), Number(row.z)], [-300, 500, -15], "0, 0, 0 on leaving: the last snapshot is saved");
+    // Saved far under the map (an old save): held above the spot, then put on the ground found there
+    await db.execute("UPDATE inv_player_profiles SET z = -1900 WHERE account_id = ?", [D]);
+    const p10 = makePlayer(10, "Henry", D, [0, 0, 0]); players.push(p10);
+    const emit10 = p10.emit.bind(p10);
+    p10.emit = (n, payload) => {
+        emit10(n, payload);
+        if (n === "inv-player:groundAt") {
+            const d = JSON.parse(payload);
+            setTimeout(() => fromClient(p10, "inv-core:reply", { token: d.token, data: { z: -16 } }), 5);
+        }
+    };
+    trigger("playerConnect", p10); await sleep(1200);
+    assert.deepEqual([p10.position.x, p10.position.y, p10.position.z], [-300, 500, -15], "under the map: put on the ground at the saved spot");
     console.log("ALL PASS");
     process.exit(0);
 })().catch((err) => { console.error(err); process.exit(1); });

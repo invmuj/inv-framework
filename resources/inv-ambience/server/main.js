@@ -9,6 +9,8 @@ const NPC_CLEAR_M = 1.2;
 const NPC_CAR_GAP_M = 2.5;
 const CAR_SOFT_CAP = 200;
 const CAR_TAKEN_M = 5;
+const CAR_SANK_M = 1.5;
+const CAR_LIFT_EVERY_MS = 4000;
 const TAKEN_EXPIRE_MS = 2 * 60000;
 const TAKEN_NEAR_M = 100;
 const NEARBY_M = 60;
@@ -344,7 +346,11 @@ async function deleteRow(kind, row, actor) {
     if (pending) clearTimeout(pending.timer);
     saveTimers.delete(`${kind}:${row.id}`);
     if (kind === "npc") despawnNpc(row.id);
-    else if (kind === "car") despawnCar(row.id);
+    else if (kind === "car" && !despawnCar(row.id)) {
+        // Someone sits in it: it stays as an ordinary car and goes like a taken one.
+        takenCars.push({ vehicle: liveCars.get(row.id), lastNear: Date.now() });
+        liveCars.delete(row.id);
+    }
     rows.delete(row.id);
     await db.execute(`DELETE FROM ${table} WHERE id = ?`, [row.id]);
     core.log(RES, `${actor} deleted ${kind} #${row.id} '${row.label}'`, "audit");
@@ -421,8 +427,8 @@ function spawnCar(row) {
     if (Date.now() - (failedAt.get(key) || 0) < RETRY_MS) return;
     try {
         const model = row.random_model ? randomCarFor(zoneTypeAt(row)) : row.model;
-        const vehicle = Vehicle.spawn(model, new Vector3(row.x, row.y, row.z), quatOf(row));
-        vehicle.setLocked(!!row.locked);
+        const vehicle = Vehicle.spawn(model, new Vector3(row.x, row.y, row.z + 0.25), quatOf(row));
+        applyLock(row, vehicle);
         fillTank(vehicle);
         liveCars.set(row.id, vehicle);
         failedAt.delete(key);
@@ -432,16 +438,66 @@ function spawnCar(row) {
     }
 }
 
+// Someone sits in the car or stands right at it (getting in or out). Destroying, locking or re-modelling
+// a car then leaves them stuck in place once they are out.
+const SEATED_M = 3;
+function occupied(vehicle) {
+    let at = null;
+    try {
+        at = vehicle.position;
+    } catch (err) {
+        at = null;
+    }
+    return onlinePlayers().some((p) => {
+        try {
+            if (p.getVehicle && p.getVehicle() === vehicle) return true;
+            return !!at && distance(p.position, at) < SEATED_M;
+        } catch (err) {
+            return false;
+        }
+    });
+}
+
+// Locked as the row says, but never while someone is in it or at it, or while it is being edited.
+const lockState = new WeakMap();
+function applyLock(row, vehicle) {
+    const want = !!row.locked && !occupied(vehicle) && !isEditing("car", row.id);
+    if (lockState.get(vehicle) === want) return;
+    try {
+        vehicle.setLocked(want);
+        lockState.set(vehicle, want);
+    } catch (err) {
+        lockState.delete(vehicle);
+    }
+}
+
+const pendingModel = new Map();
+
+// false: someone is in it, so it stays.
 function despawnCar(id) {
     const vehicle = liveCars.get(id);
-    if (!vehicle) return;
+    if (!vehicle) return true;
+    if (occupied(vehicle)) return false;
     liveCars.delete(id);
     safeDestroy(vehicle);
+    return true;
+}
+
+function moveCar(row) {
+    const vehicle = liveCars.get(row.id);
+    if (!vehicle) return false;
+    try {
+        vehicle.position = new Vector3(row.x, row.y, row.z + 0.25);
+        vehicle.rotation = quatOf(row);
+        return true;
+    } catch (err) {
+        return false;
+    }
 }
 
 function respawn(kind, id) {
     if (kind === "npc") despawnNpc(id);
-    else despawnCar(id);
+    else if (!despawnCar(id)) return moveCar(cars.get(id)); // someone's in it: move it instead
     failedAt.delete(`${kind}:${id}`);
     tick();
 }
@@ -497,6 +553,13 @@ function tickCars(players) {
         const d = nearestPlayer(players, row);
         const pinned = isEditing("car", row.id);
         if (vehicle) {
+            applyLock(row, vehicle);
+            if (pendingModel.has(row.id) && !occupied(vehicle)) {
+                const model = pendingModel.get(row.id);
+                pendingModel.delete(row.id);
+                previewCarModel(row, model);
+                continue;
+            }
             let moved = 0;
             try {
                 moved = distance(vehicle.position, row);
@@ -504,7 +567,20 @@ function tickCars(players) {
                 liveCars.delete(row.id);
                 continue;
             }
-            if (moved > CAR_TAKEN_M && !pinned) {
+            // A parked car that sank through the ground (spawned where the city wasn't loaded yet): put back.
+            let sank = false;
+            try {
+                const vp = vehicle.position;
+                sank = Math.hypot(vp.x - row.x, vp.y - row.y) < CAR_TAKEN_M * 2 && vp.z < row.z - CAR_SANK_M && !occupied(vehicle);
+            } catch (err) {
+                sank = false;
+            }
+            if (sank && Date.now() - (row.liftedAt || 0) > CAR_LIFT_EVERY_MS) {
+                row.liftedAt = Date.now();
+                moveCar(row);
+                continue;
+            }
+            if (moved > CAR_TAKEN_M && !pinned && !sank) {
                 liveCars.delete(row.id);
                 row.takenAt = Date.now();
                 takenCars.push({ vehicle, lastNear: Date.now() });
@@ -701,7 +777,7 @@ function modelNameOf(vehicle) {
 function adoptVehicle(row, vehicle) {
     row.model = modelNameOf(vehicle) || row.model;
     liveCars.set(row.id, vehicle);
-    vehicle.setLocked(!!row.locked);
+    applyLock(row, vehicle);
 }
 
 async function createCar(player) {
@@ -724,7 +800,7 @@ async function createCar(player) {
         tick();
         const vehicle = liveCars.get(row.id);
         if (vehicle) {
-            vehicle.setLocked(false);
+            applyLock(row, vehicle);
             seatDriver(player, vehicle);
         }
     }
@@ -744,7 +820,7 @@ function stopEditing(player) {
     if (target && target.kind === "car") {
         const row = cars.get(target.id);
         const vehicle = liveCars.get(target.id);
-        if (row && vehicle) vehicle.setLocked(!!row.locked);
+        if (row && vehicle) applyLock(row, vehicle);
     }
     if (target) tick();
 }
@@ -1093,10 +1169,7 @@ function openCar(player, id) {
                     setPose(row, { x: pos.x, y: pos.y, z: pos.z + 0.5 }, p.rotation);
                     respawn("car", row.id);
                     const vehicle = liveCars.get(row.id);
-                    if (vehicle) {
-                        vehicle.setLocked(false);
-                        seatDriver(p, vehicle);
-                    }
+                    if (vehicle && !occupied(vehicle)) seatDriver(p, vehicle);
                 }
                 saveSoon("car", row, actorName(p));
                 h.update(data());
@@ -1116,7 +1189,21 @@ function openCar(player, id) {
 function previewCarModel(row, name) {
     const vehicle = liveCars.get(row.id);
     row.model = name;
-    if (vehicle && typeof vehicle.setModel === "function" && vehicle.setModel(name) !== false) return;
+    if (vehicle && occupied(vehicle)) {
+        // Swapping the model under someone sitting in it leaves them stuck once they get out; it shows
+        // as soon as the car is empty.
+        pendingModel.set(row.id, name);
+        return;
+    }
+    // Vehicle.setModel takes the model's number; a name throws "expected Number".
+    const known = vehicleByName.get(name);
+    if (vehicle && known && typeof vehicle.setModel === "function") {
+        try {
+            if (vehicle.setModel(Number(known.index)) !== false) return;
+        } catch (err) {
+            // respawn below
+        }
+    }
     respawn("car", row.id);
 }
 
